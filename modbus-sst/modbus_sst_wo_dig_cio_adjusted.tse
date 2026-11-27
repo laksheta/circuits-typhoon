@@ -5014,7 +5014,7 @@ P = I_out * V_out;
             unit = ""
         }
         [
-            position = 7384, 7976
+            position = 7364, 7976
         ]
 
         component "core/SCADA Input" sw_dab_inv {
@@ -5025,7 +5025,7 @@ P = I_out * V_out;
             unit = ""
         }
         [
-            position = 8124, 8024
+            position = 8060, 7972
         ]
 
         component "core/SCADA Input" sw_grid {
@@ -5128,7 +5128,14 @@ P = I_out * V_out;
         component "core/Logical operator" "Logical operator7" {
         }
         [
-            position = 7492, 8052
+            position = 7472, 8052
+            hide_name = True
+        ]
+
+        component "core/Logical operator" "Logical operator8" {
+        }
+        [
+            position = 8152, 8060
             hide_name = True
         ]
 
@@ -5235,7 +5242,19 @@ P = I_out * V_out;
             direction = out
         }
         [
-            position = 7388, 8084
+            position = 7368, 8084
+            hide_name = True
+            size = 60, 20
+        ]
+
+        tag From2 {
+            value = "MMC_ON"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 8048, 8092
             hide_name = True
             size = 60, 20
         ]
@@ -5400,11 +5419,6 @@ P = I_out * V_out;
             position = 6796, 8116
         ]
 
-        junction Junction94 sp
-        [
-            position = 8192, 8100
-        ]
-
         junction Junction95 sp
         [
             position = 8688, 8104
@@ -5420,7 +5434,12 @@ P = I_out * V_out;
             position = 8848, 7476
         ]
 
-        junction Junction98 sp
+        junction Junction99 sp
+        [
+            position = 8188, 8100
+        ]
+
+        junction Junction100 sp
         [
             position = 7532, 8088
         ]
@@ -5630,12 +5649,6 @@ P = I_out * V_out;
             breakpoints = 6796, 8116
         ]
         connect sw_source.out Junction92 as Connection826
-        connect Digital_In_DAB_Contactor.in Junction94 as Connection832
-        connect Junction94 S5.ctrl_in as Connection833
-        [
-            breakpoints = 8192, 8100
-        ]
-        connect sw_dab_inv.out Junction94 as Connection834
         connect S1.ctrl_in Junction95 as Connection836
         connect Junction95 Digital_In_Inv_Contactor.in as Connection837
         [
@@ -5661,17 +5674,22 @@ P = I_out * V_out;
             breakpoints = 8848, 7476; 8848, 7556
         ]
         connect Goto48 Junction97 as Connection850
-        connect Digital_In_MMC_Contactor.in Junction98 as Connection852
-        connect Junction98 S4.ctrl_in as Connection853
-        [
-            breakpoints = 7532, 8088
-        ]
-        connect "Logical operator7.out" Junction98 as Connection854
         connect "Logical operator7.in" sw_Rect_DAB.out as Connection855
         [
-            breakpoints = 7436, 8044; 7436, 7976
+            breakpoints = 7416, 8044; 7416, 7976
         ]
         connect From1 "Logical operator7.in1" as Connection856
+        connect From2 "Logical operator8.in1" as Connection857
+        connect Digital_In_DAB_Contactor.in Junction99 as Connection859
+        connect Junction99 S5.ctrl_in as Connection860
+        connect "Logical operator8.out" Junction99 as Connection861
+        connect sw_dab_inv.out "Logical operator8.in" as Connection862
+        connect Digital_In_MMC_Contactor.in Junction100 as Connection864
+        connect Junction100 "Logical operator7.out" as Connection865
+        [
+            breakpoints = 7532, 8088; 7532, 8052; 7512, 8052
+        ]
+        connect S4.ctrl_in Junction100 as Connection866
     }
 
     logically_deleted {
