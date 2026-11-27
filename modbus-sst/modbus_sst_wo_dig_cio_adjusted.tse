@@ -5012,7 +5012,7 @@ P = I_out * V_out;
             execution_rate = "T_math_dab"
         }
         [
-            position = 7284, 8036
+            position = 7252, 8000
         ]
 
         component "core/Digital Input" CONTACTOR_DAB {
@@ -5061,7 +5061,7 @@ P = I_out * V_out;
             unit = ""
         }
         [
-            position = 7476, 8012
+            position = 7384, 7976
         ]
 
         component "core/SCADA Input" sw_dab_inv {
@@ -5109,7 +5109,7 @@ P = I_out * V_out;
             operator = "NOT"
         }
         [
-            position = 6708, 8116
+            position = 6528, 8116
             hide_name = True
         ]
 
@@ -5127,7 +5127,7 @@ P = I_out * V_out;
             operator = "NOT"
         }
         [
-            position = 7436, 8088
+            position = 7252, 8084
             hide_name = True
         ]
 
@@ -5226,6 +5226,13 @@ P = I_out * V_out;
             position = 8656, 7792
         ]
 
+        component "core/Logical operator" "Logical operator7" {
+        }
+        [
+            position = 7492, 8052
+            hide_name = True
+        ]
+
         tag Goto41 {
             value = "Grid_out_inv"
             scope = global
@@ -5308,6 +5315,30 @@ P = I_out * V_out;
             position = 6784, 7680
             hide_name = True
             size = 84, 20
+        ]
+
+        tag Goto48 {
+            value = "MMC_ON"
+            scope = local
+            kind = sp
+            direction = in
+        }
+        [
+            position = 8916, 7428
+            hide_name = True
+            size = 60, 20
+        ]
+
+        tag From1 {
+            value = "MMC_ON"
+            scope = local
+            kind = sp
+            direction = out
+        }
+        [
+            position = 7388, 8084
+            hide_name = True
+            size = 60, 20
         ]
 
         junction Junction44 pe
@@ -5470,11 +5501,6 @@ P = I_out * V_out;
             position = 6796, 8116
         ]
 
-        junction Junction93 sp
-        [
-            position = 7532, 8084
-        ]
-
         junction Junction94 sp
         [
             position = 8192, 8100
@@ -5488,6 +5514,16 @@ P = I_out * V_out;
         junction Junction96 sp
         [
             position = 7088, 7808
+        ]
+
+        junction Junction97 sp
+        [
+            position = 8848, 7476
+        ]
+
+        junction Junction98 sp
+        [
+            position = 7532, 8088
         ]
 
         comment Comment1 START <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"><html><head><meta name="qrichtext" content="1" /><meta charset="utf-8" /><style type="text/css">p, li { white-space: pre-wrap; }hr { height: 1px; border-width: 0; }li.unchecked::marker { content: "\2610"; }li.checked::marker { content: "\2612"; }</style></head><body style=" font-family:'Sans'; font-size:12pt; font-weight:400; font-style:normal;"><p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Status = 1 -&gt; precharge -&gt; Charging_Complete = 1 -&gt; Main_Contactor closed (PLC) -&gt; Status = 2</p><p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><br /></p><p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">Ref_VDC_OUTPUT (RECT) (PLC) -&gt; Rect stable -&gt; Switch Start MMC (out) -&gt; Status = 2</p><p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"><br /></p><p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;">DAB_ON = 1 -&gt; Ref_VDC_Out (DAB) -&gt; DAB Stable -&gt; Switch Start DAB (out)</p></body></html> ENDCOMMENT 
@@ -5683,10 +5719,6 @@ P = I_out * V_out;
         connect "Rate Transition2.in" Junction72 as Connection709
         connect MAIN_CONTACTOR.out "Logical operator1.in" as Connection715
         connect Digital_In_Pre_Charge_Contactor.in Junction76 as Connection744
-        connect MMC_ON.in "Bus Split3.out" as Connection765
-        [
-            breakpoints = 8848, 7476; 8848, 7556
-        ]
         connect Goto47 Junction76 as Connection769
         connect "Logical operator6.in" GATE_DRIVER.out as Connection771
         connect Junction76 Junction91 as Connection820
@@ -5701,12 +5733,6 @@ P = I_out * V_out;
             breakpoints = 6796, 8116
         ]
         connect sw_source.out Junction92 as Connection826
-        connect S4.ctrl_in Junction93 as Connection828
-        connect Junction93 Digital_In_MMC_Contactor.in as Connection829
-        [
-            breakpoints = 7532, 8088
-        ]
-        connect sw_Rect_DAB.out Junction93 as Connection830
         connect Digital_In_DAB_Contactor.in Junction94 as Connection832
         connect Junction94 S5.ctrl_in as Connection833
         [
@@ -5732,6 +5758,23 @@ P = I_out * V_out;
         connect sw_Rect_on_off.out Junction96 as Connection845
         connect Junction96 Goto44 as Connection846
         connect Digital_In_GATE_DRIVER.in Junction96 as Connection847
+        connect MMC_ON.in Junction97 as Connection848
+        connect Junction97 "Bus Split3.out" as Connection849
+        [
+            breakpoints = 8848, 7476; 8848, 7556
+        ]
+        connect Goto48 Junction97 as Connection850
+        connect Digital_In_MMC_Contactor.in Junction98 as Connection852
+        connect Junction98 S4.ctrl_in as Connection853
+        [
+            breakpoints = 7532, 8088
+        ]
+        connect "Logical operator7.out" Junction98 as Connection854
+        connect "Logical operator7.in" sw_Rect_DAB.out as Connection855
+        [
+            breakpoints = 7436, 8044; 7436, 7976
+        ]
+        connect From1 "Logical operator7.in1" as Connection856
     }
 
     logically_deleted {
@@ -5739,6 +5782,7 @@ P = I_out * V_out;
         "DAB.Connection397"
         "DAB.Connection112"
         "Inverter.dc_input_inv"
+        "PRECHARGE_CONTACTOR"
         "MAIN_CONTACTOR"
         "GATE_DRIVER"
         "CONTACTOR_MMC"
@@ -5752,7 +5796,6 @@ P = I_out * V_out;
         "Logical operator6"
         "Connection715"
         "Connection771"
-        "PRECHARGE_CONTACTOR"
     }
 
     default {
