@@ -5134,6 +5134,7 @@ P = I_out * V_out;
         ]
 
         component "core/Logical operator" "Logical operator8" {
+            execution_rate = "T_math_inv"
         }
         [
             position = 8152, 8060
@@ -5145,6 +5146,15 @@ P = I_out * V_out;
         }
         [
             position = 7364, 8084
+            hide_name = True
+            size = 32, 32
+        ]
+
+        component "core/Rate Transition" "Rate Transition4" {
+            execution_rate = "T_math_inv"
+        }
+        [
+            position = 8076, 8092
             hide_name = True
             size = 32, 32
         ]
@@ -5264,7 +5274,7 @@ P = I_out * V_out;
             direction = out
         }
         [
-            position = 8048, 8092
+            position = 8000, 8092
             hide_name = True
             size = 60, 20
         ]
@@ -5688,7 +5698,6 @@ P = I_out * V_out;
         [
             breakpoints = 7416, 8044; 7416, 7976
         ]
-        connect From2 "Logical operator8.in1" as Connection857
         connect Digital_In_DAB_Contactor.in Junction99 as Connection859
         connect Junction99 S5.ctrl_in as Connection860
         connect "Logical operator8.out" Junction99 as Connection861
@@ -5701,6 +5710,8 @@ P = I_out * V_out;
         connect S4.ctrl_in Junction100 as Connection866
         connect From1 "Rate Transition3.in" as Connection867
         connect "Rate Transition3.out" "Logical operator7.in1" as Connection868
+        connect From2 "Rate Transition4.in" as Connection869
+        connect "Rate Transition4.out" "Logical operator8.in1" as Connection870
     }
 
     logically_deleted {
